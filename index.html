@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Fractal Christmas Tree</title>
+    <link data-trunk rel="rust" data-wasm-opt="2" />
+    <style>
+        html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #a8b8c8; }
+        #the_canvas_id { display: block; width: 100%; height: 100%; }
+        #loading_text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+                        font-family: sans-serif; color: #234; font-size: 20px; }
+    </style>
+</head>
+<body>
+    <canvas id="the_canvas_id"></canvas>
+    <div id="loading_text">Growing the tree… 🎄</div>
+</body>
+</html>

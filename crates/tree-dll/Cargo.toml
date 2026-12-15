@@ -1,0 +1,13 @@
+[package]
+name = "tree-dll"
+version = "0.1.0"
+edition = "2024"
+description = "Fractal Christmas tree renderer as a C ABI shared library (Windows DLL for LabVIEW)"
+
+[lib]
+name = "christmas_tree"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+tree-core = { path = "../tree-core" }
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
