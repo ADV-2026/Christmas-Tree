@@ -9,6 +9,7 @@ A procedurally generated, decorated Christmas tree written in Rust. It comes in 
 <p align="center">
   <img src="docs/screenshot.png" alt="Fractal Christmas tree" width="480">
 </p>
+
 ## Web Demo
 
 https://adv-2026.github.io/ADV-2026/christmas-tree/
