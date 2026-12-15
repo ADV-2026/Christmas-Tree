@@ -32,7 +32,7 @@ MSVC toolchain also needs the Visual Studio Build Tools ("Desktop development wi
 
 ```sh
 git clone <this repository>
-cd r-c-tree
+cd Christmas-Tree
 cargo run --release
 ```
 
