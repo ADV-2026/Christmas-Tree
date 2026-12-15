@@ -26,3 +26,4 @@ builds/lv-tree/main/Tree.aliases
 /dist
 /LabVIEW/.lv-tree.UserState
 LabVIEW/lv-tree.aliases
+/builds
