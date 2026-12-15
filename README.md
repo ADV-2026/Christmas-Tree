@@ -105,6 +105,23 @@ The tree is cached between calls. When only `frame` changes, a call takes a few 
 
 Step-by-step LabVIEW setup: [`crates/tree-dll/LABVIEW.md`](crates/tree-dll/LABVIEW.md).
 
+### LabVIEW example
+
+`ct_render_ex` in a loop: the iteration counter is the frame index, the I32 pixel array goes
+through *Draw Unflattened Pixmap* into a 2D Picture, 25 ms per frame until **Stop** is pressed.
+
+![LabVIEW block diagram snippet calling ct_render_ex](docs/snippet.png)
+
+This image is a LabVIEW 2017 VI snippet: download [`docs/snippet.png`](docs/snippet.png)
+and drag the file onto a block diagram to get the code. The full example is
+`LabVIEW/main.vi` in `LabVIEW/lv-tree.lvproj`.
+
+The result in the LabVIEW 2D Picture:
+
+<p align="center">
+  <img src="docs/tree.gif" alt="Animated Christmas tree rendered by the DLL in LabVIEW" width="400">
+</p>
+
 ## Project layout
 
 ```text
@@ -120,7 +137,7 @@ Step-by-step LabVIEW setup: [`crates/tree-dll/LABVIEW.md`](crates/tree-dll/LABVI
 ├── LabVIEW/              LabVIEW project (lv-tree.lvproj, main.vi); build.cmd puts the DLL here
 ├── build.cmd             builds app, DLL (copied to LabVIEW/) and web version
 ├── index.html, Trunk.toml   web build
-└── docs/                 images for this README
+└── docs/                 README images, animation and LabVIEW snippet
 ```
 
 The app and the DLL both draw the same scene from `tree-core`: egui renders it on the GPU,
