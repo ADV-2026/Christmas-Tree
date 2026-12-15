@@ -60,6 +60,14 @@ trunk build --release     # static site in dist/, ready for e.g. GitHub Pages
 
 ## LabVIEW / C library
 
+> [!IMPORTANT]
+> Run **`build.cmd`** once **before opening the LabVIEW project** (`LabVIEW/lv-tree.lvproj`).
+> It builds `christmas_tree.dll` and copies it into `LabVIEW/`; without the DLL the
+> Call Library Function Node in `main.vi` cannot load, and the VI stays broken.
+> Run it again (with LabVIEW closed) whenever the Rust code changes.
+> `build.cmd` also builds the desktop app and the web version; the web step needs
+> [Trunk](https://trunkrs.dev), but the DLL is built and copied before that step.
+
 `crates/tree-dll` builds `christmas_tree.dll`. It writes one `int32` per pixel as `0x00RRGGBB`,
 row-major (row 0 at the top). That is a LabVIEW 2D I32 array of *height × width*, which can be
 wired directly into **Draw Unflattened Pixmap.vi** (True-Color) and shown in a Picture control.
@@ -109,6 +117,8 @@ Step-by-step LabVIEW setup: [`crates/tree-dll/LABVIEW.md`](crates/tree-dll/LABVI
 │   ├── tree-core/        tree generation + drawing via a small `Canvas` trait (no dependencies)
 │   ├── tree-dll/         C ABI library (tiny-skia software renderer), header, LabVIEW guide
 │   └── xtask/            build helper: `cargo run -p xtask -- labview`
+├── LabVIEW/              LabVIEW project (lv-tree.lvproj, main.vi); build.cmd puts the DLL here
+├── build.cmd             builds app, DLL (copied to LabVIEW/) and web version
 ├── index.html, Trunk.toml   web build
 └── docs/                 images for this README
 ```
